@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ковёр-самолёт</title>
+<meta name="claude:search" content="Ковёр-самолёт — дизайн-инструмент, который превращает любое фото в настенный ковёр: картинка раскладывается на узлы, перекрашивается в цвета пряжи и обрамляется орнаментальной каймой с бахромой. Можно выбрать формат, окно для фото, пряжу, плотность, узор каймы с завитками, розетками или пальметтами, свои цвета ниток с палитрой и ползунком оттенка, свет и складки, окошки разной формы для частей фото, разрезать фото на части в медальонах каймы, добавить надпись и скачать PNG. Похоже на советский ковёр на стене и пиксель-арт; на сайте также коллекция ИИ-изображений и сотканных ковров автора и рассказ о нём со ссылками.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;700&family=Ruslan+Display&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#8a1d23;--red2:#6c141a;--navy:#1a2148;--navy2:#121836;--wool:#f1e5ca;--ochre:#e3a43b;--ink:#1e1416;--soft:rgba(241,229,202,.72)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:12px;scroll-behavior:smooth}
+body{margin:0;background:var(--red);color:var(--wool);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Ruslan Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.strip{height:54px;background-repeat:repeat-x;background-size:auto 100%;background-color:var(--red2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;border:2px solid var(--wool);background:none;color:var(--wool);font:500 16px/1 "Golos Text",system-ui,sans-serif;cursor:pointer}
+.btn.main{background:var(--ochre);border-color:var(--ochre);color:var(--ink)}
+.btn:focus-visible,input:focus-visible+span,input:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding-block:14px;background:var(--red2)}
+.nav{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between}
+.logo{font-family:"Ruslan Display",Georgia,serif;font-size:24px;text-decoration:none}
+.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.nav nav a{text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.nav nav a:hover{border-color:var(--ochre)}
+</style>
+<header class="band top">
+  <div class="wrap nav">
+    <a class="logo" href="#tool">Ковёр-самолёт</a>
+    <nav><a href="#tool">Соткать ковёр</a><a href="#kollekciya">Коллекция</a><a href="#tkachiha">Обо мне</a></nav>
+  </div>
+</header>
+<div class="strip" id="strip1"></div>
+
+<style>
+.tool .wrap{display:grid;gap:24px 40px;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "stage" "ctrl";align-items:start}
+.head{grid-area:head}.stage{grid-area:stage}.ctrl{grid-area:ctrl}
+.head h1{font-size:clamp(34px,4.4vw,52px)}
+.head p{margin:14px 0 0;color:var(--soft);max-width:34em}
+.wall{position:relative;display:grid;place-items:center;min-height:300px;padding:clamp(18px,3vw,40px);border-radius:6px;overflow:hidden;background:radial-gradient(ellipse 70% 55% at 28% 0%,rgba(255,214,150,.30),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.38)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Cg fill='%23000' fill-opacity='.09'%3E%3Cpath d='M22 6c4 6 9 9 9 16s-5 10-9 16c-4-6-9-9-9-16s5-10 9-16z'/%3E%3Ccircle cx='22' cy='48' r='2.2'/%3E%3Ccircle cx='0' cy='54' r='1.6'/%3E%3Ccircle cx='44' cy='54' r='1.6'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 44px),#74161c;box-shadow:inset 0 -26px 30px -18px rgba(0,0,0,.45)}
+.wall canvas{position:relative;display:block;max-width:100%;max-height:70vh;width:auto;height:auto;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45)) drop-shadow(16px 24px 20px rgba(0,0,0,.42))}
+.wall.over{outline:3px dashed var(--ochre);outline-offset:-10px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.note{margin:10px 0 0;font-size:14px;color:var(--soft)}
+.ctrl{display:grid;gap:22px}
+.grp{border:0;margin:0;padding:0;display:grid;gap:12px}
+.grp>legend{font-weight:700;font-size:17px;padding:0;margin-bottom:12px}
+.row{display:grid;gap:6px}
+.row>span:first-child,.lbl{font-size:14px;color:var(--soft)}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid rgba(241,229,202,.4);font-size:15px;cursor:pointer}
+.seg input:checked+span{background:var(--wool);color:var(--ink);border-color:var(--wool)}
+.dots{display:inline-flex}
+.dots i{width:12px;height:12px;border-radius:50%;margin-left:-3px;border:1.5px solid rgba(0,0,0,.25)}
+.dots i:first-child{margin-left:0}
+input[type=range]{width:100%;height:44px;accent-color:var(--ochre);margin:0}
+.rng{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin-top:-6px}
+.slots{display:flex;flex-wrap:wrap;gap:4px}
+.slot{display:inline-flex;flex-direction:column;align-items:center;gap:4px;min-width:62px;min-height:44px;padding:6px 4px;border-radius:10px;border:1.5px solid transparent;background:none;color:var(--wool);font:13px "Golos Text",system-ui,sans-serif;cursor:pointer}
+.slot i{width:30px;height:30px;border-radius:50%;border:2px solid rgba(0,0,0,.35)}
+.slot.on{border-color:var(--wool);background:rgba(0,0,0,.15)}
+.picker{background:rgba(0,0,0,.2);border-radius:12px;padding:12px;display:grid;gap:10px}
+.picker[hidden]{display:none}
+.pk-h{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center}
+.pk-cur{width:44px;height:28px;border-radius:6px;border:2px solid rgba(0,0,0,.35)}
+.sv{position:relative;height:170px;border-radius:8px;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,transparent),var(--h,red);cursor:crosshair;touch-action:none}
+.sv:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.sv i{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6),inset 0 0 0 1px rgba(0,0,0,.4);pointer-events:none}
+input.hue{-webkit-appearance:none;appearance:none;height:18px;margin:10px 0;border-radius:9px;background:linear-gradient(to right,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer}
+input.hue::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--hc,red);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+input.hue::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--hc,red);border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.6)}
+.hexr{display:flex;gap:10px;align-items:center;font-size:14px}
+.hexr .txt{max-width:9em;font-variant-numeric:tabular-nums;text-transform:uppercase}
+.yarns{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.yarns button{aspect-ratio:1;min-height:38px;border-radius:8px;border:2px solid rgba(0,0,0,.3);cursor:pointer;padding:0}
+.yarns button.on{outline:3px solid var(--wool);outline-offset:1px}
+.more{border-top:1px solid rgba(241,229,202,.2);padding-top:6px}
+.more summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}
+.more summary::-webkit-details-marker{display:none}
+.more summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--wool);border-bottom:2px solid var(--wool);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.more[open] summary::after{transform:rotate(-135deg)}
+.more summary:focus-visible{outline:3px solid var(--ochre);outline-offset:3px}
+.more-in{display:grid;gap:22px;padding:10px 0 4px}
+.txt{min-height:46px;width:100%;padding:0 14px;border-radius:10px;border:1.5px solid rgba(241,229,202,.4);background:rgba(0,0,0,.15);color:var(--wool);font:16px "Golos Text",system-ui,sans-serif}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.sw input{width:22px;height:22px;accent-color:var(--ochre);margin:0}
+@media(max-width:860px){
+.stage{position:sticky;top:0;z-index:5;background:var(--red);padding-block:8px 10px;margin-inline:-4px}
+.wall{min-height:0;padding:12px}
+.wall canvas{max-height:40vh}
+.acts{margin-top:10px;flex-wrap:nowrap;gap:6px}.acts .btn{flex:1 1 auto;min-height:44px;padding:0 8px;font-size:14px;white-space:nowrap}
+.note{display:none}
+}
+@media(min-width:861px){
+.tool{padding-block:20px}
+.tool .wrap{grid-template-columns:minmax(0,1.3fr) minmax(320px,1fr);grid-template-areas:"stage head" "stage ctrl";grid-template-rows:auto minmax(0,1fr);height:calc(100vh - 40px);min-height:560px;align-items:stretch;gap:18px 40px}
+.head h1{font-size:clamp(30px,3vw,42px)}
+.head p{margin-top:10px;font-size:15px}
+.stage{display:flex;flex-direction:column;min-height:0}
+.wall{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
+.wall canvas{max-height:100%}
+.ctrl{overflow-y:auto;overscroll-behavior:contain;padding:4px 14px 24px 4px;align-content:start;border-top:1px solid rgba(241,229,202,.2);scrollbar-width:thin;scrollbar-color:rgba(241,229,202,.35) transparent}
+.ctrl .grp:first-child{margin-top:16px}
+}
+</style>
+<section id="tool" class="band tool">
+  <div class="wrap">
+    <div class="head">
+      <h1>Ковёр из любого фото</h1>
+      <p>Загрузи картинку — код разложит её на узлы, перекрасит в цвета пряжи и обрамит каймой. Нейросеть здесь не участвует, и фото никуда не отправляется.</p>
+    </div>
+
+    <div class="stage">
+      <div class="wall" id="drop"><canvas id="out" aria-label="Готовый ковёр"></canvas></div>
+      <div class="acts">
+        <label class="btn main" for="file" tabindex="0" id="fileBtn">Загрузить фото</label>
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="btn" id="save" type="button">Скачать PNG</button>
+        <button class="btn" id="seed" type="button">Перекрасить узор</button>
+      </div>
+      <p class="note" id="note">Сейчас на ковре пример. Фото можно перетащить прямо на ковёр или вставить из буфера.</p>
+    </div>
+
+    <form class="ctrl" id="ctrl" autocomplete="off">
+      <fieldset class="grp"><legend>Ковёр</legend>
+        <div class="row"><span>Формат</span><div class="seg" id="fmt"></div></div>
+        <div class="row"><span>Окно для фото</span><div class="seg" id="win"></div></div>
+        <div class="row"><span>Пряжа</span><div class="seg" id="pal"></div></div>
+        <div class="row"><label class="lbl" for="dens">Плотность: <b id="densV"></b> узлов по короткой стороне</label>
+          <input type="range" id="dens" min="50" max="180" step="2"><div class="rng"><span>крупный узел</span><span>тонкая работа</span></div></div>
+      </fieldset>
+      <fieldset class="grp"><legend>Кайма</legend>
+        <div class="row"><span>Узор</span><div class="seg" id="mot"></div></div>
+        <div class="row"><span>Что в кайме</span><div class="seg" id="parts"></div></div>
+      </fieldset>
+      <details class="more" id="more">
+        <summary>Тонкая настройка</summary>
+        <div class="more-in">
+          <div class="row"><span>Свои цвета ниток: нажми на нитку и выбери цвет. Из этих же восьми ниток ткётся и фото</span>
+            <div class="slots" id="slots"></div>
+            <div class="picker" id="picker" hidden>
+              <div class="pk-h"><b id="pkName"></b><span class="pk-cur" id="pkCur"></span></div>
+              <div class="sv" id="sv" tabindex="0" role="slider" aria-label="Насыщенность и яркость"><i id="svK"></i></div>
+              <input type="range" class="hue" id="hue" min="0" max="359" step="1" aria-label="Оттенок">
+              <div class="hexr"><label for="hex">HEX</label><input class="txt" id="hex" maxlength="7" spellcheck="false"></div>
+              <span class="lbl">Готовая пряжа</span>
+              <div class="yarns" id="yarns"></div>
+            </div>
+          </div>
+          <div class="row"><label class="lbl" for="dith">Пестрота</label>
+            <input type="range" id="dith" min="0" max="100" step="5"><div class="rng"><span>чистые цвета</span><span>пёстро, как шерсть</span></div></div>
+          <div class="row"><label class="lbl" for="light">Свет, тени и складки</label>
+            <input type="range" id="light" min="0" max="100" step="5"><div class="rng"><span>плоско</span><span>объёмно, как на стене</span></div></div>
+          <div class="row"><span>Окошки для частей фото</span><div class="seg" id="msh"></div></div>
+          <div class="row"><span>Ширина каймы</span><div class="seg" id="bw"></div></div>
+          <div class="row"><label class="lbl" for="txt">Надпись над окном</label><input class="txt" id="txt" maxlength="22" placeholder="По желанию, до 22 знаков"></div>
+          <label class="sw"><input type="checkbox" id="fr"> Бахрома</label>
+        </div>
+      </details>
+    </form>
+  </div>
+</section>
+<div class="strip" id="strip2"></div>
+
+<style>
+.coll{background:radial-gradient(ellipse 60% 70% at 22% 0%,rgba(255,214,150,.30),transparent 70%),radial-gradient(ellipse 120% 90% at 50% 45%,transparent 55%,rgba(0,0,0,.38)),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='64'%3E%3Cg fill='%23000' fill-opacity='.09'%3E%3Cpath d='M22 6c4 6 9 9 9 16s-5 10-9 16c-4-6-9-9-9-16s5-10 9-16z'/%3E%3Ccircle cx='22' cy='48' r='2.2'/%3E%3Ccircle cx='0' cy='54' r='1.6'/%3E%3Ccircle cx='44' cy='54' r='1.6'/%3E%3C/g%3E%3C/svg%3E"),repeating-linear-gradient(90deg,rgba(0,0,0,.06) 0 2px,transparent 2px 44px),#74161c}
+.coll h2,.about h2{font-size:clamp(32px,4vw,48px)}
+.coll .intro{color:var(--soft);max-width:40em;margin:8px 0 28px}
+.coll .sub{margin:36px 0 0;font-size:21px;font-weight:700}
+.coll .cards+.sub{margin-top:56px}
+.cards{display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);align-items:flex-end}
+.card{margin:0;display:grid;gap:12px;align-content:start;min-width:0;flex:1 1 0}
+.rug{position:relative}
+.rug img{position:absolute;max-width:none}
+#cards{align-items:flex-start;padding-top:20px}
+#cards figcaption{margin-top:18px}
+.card img{display:block;width:100%;height:auto;filter:drop-shadow(1px 2px 2px rgba(0,0,0,.45)) drop-shadow(14px 20px 18px rgba(0,0,0,.42))}
+.ph{aspect-ratio:16/9;border-radius:4px;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:16px;border:2px dashed rgba(241,229,202,.3)}
+.card figcaption{font-size:14px;color:var(--soft)}
+.card figcaption b{display:block;color:var(--wool);font-weight:500;font-size:15px}
+.card .btn{justify-self:start;min-height:44px;font-size:15px}
+@media(max-width:700px){.card{flex-basis:100%!important}}
+</style>
+<section id="kollekciya" class="band coll">
+  <div class="wrap">
+    <h2>Коллекция</h2>
+    <h3 class="sub">Сгенерировано нейросетью</h3>
+    <p class="intro">Мои изображения, созданные в нейросетях. Под каждым — название нейросети; любое можно отправить на станок.</p>
+    <div class="cards" id="aiCards"></div>
+    <h3 class="sub">Соткано на станке</h3>
+    <p class="intro">Ковры, которые я соткала из своих фотографий: одна программа — разные форматы, узоры, окошки и пряжа.</p>
+    <div class="cards" id="cards"></div>
+  </div>
+</section>
+<div class="strip" id="strip3"></div>
+
+<style>
+.about{background:var(--wool);color:var(--ink)}
+.ab{display:grid;gap:28px 56px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.bio p{margin:16px 0 0;max-width:36em}
+.bio .sample{color:#6b5a4c}
+.links{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:10px;max-width:30em}
+.links a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;min-height:56px;padding:10px 18px;border:2px solid var(--ink);border-radius:4px;background:#fff9ec;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .15s,box-shadow .15s}
+.links a::after{content:"↗";font-size:18px;color:var(--red)}
+.links span{flex:1;font-weight:500}
+.links b{font-weight:400;color:#6b5a4c;font-size:15px}
+.links a:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--red)}
+.links a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.tag{background:#fff9ec;border:2px solid var(--ink);border-radius:4px;padding:22px 24px;position:relative;box-shadow:6px 6px 0 var(--red)}
+.tag::before{content:"";position:absolute;top:14px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;border:2px solid var(--ink);background:var(--wool)}
+.tag h3{margin:18px 0 12px;font-size:15px;font-weight:700;text-align:center}
+.tag dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 18px;font-size:15px}
+.tag dt{color:#6b5a4c}.tag dd{margin:0}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tkachiha" class="band about">
+  <div class="wrap ab">
+    <div class="bio">
+      <h2>Обо мне</h2>
+      <p>Меня зовут София Сильвестрова, я учусь на дизайне в Центральном университете.</p>
+      <p>С самого детства занимаюсь творчеством, и это уже большая часть меня. Мечтаю стать экспертом в дизайне и хочу вдохновлять других на своё творчество.</p>
+      <ul class="links">
+        <li><a href="https://t.me/exxcdk"><span>Написать в Telegram</span><b>@exxcdk</b></a></li>
+        <li><a href="https://t.me/imydg"><span>Мой телеграм-канал</span><b>t.me/imydg</b></a></li>
+        <li><a href="https://www.behance.net/sofiyasilv"><span>Портфолио на Behance</span><b>sofiyasilv</b></a></li>
+      </ul>
+    </div>
+    <div class="tag" aria-label="Ярлык ковра">
+      <h3>Ярлык изделия</h3>
+      <dl>
+        <dt>Мастер</dt><dd>София Сильвестрова</dd>
+        <dt>Станок</dt><dd>HTML, CSS, JavaScript — ковёр ткёт код прямо в браузере</dd>
+        <dt>Сырьё</dt><dd>мои фотографии и изображения, сгенерированные нейросетью, — в коллекции подписано, что есть что</dd>
+        <dt>Сборка сайта</dt><dd>вайбкодинг вместе с Claude</dd>
+        <dt>Год</dt><dd>2026</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+footer{background:var(--navy2);font-size:14px;color:var(--soft)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+</style>
+<footer class="band" style="padding-block:24px">
+  <div class="wrap"><span>Ковёр-самолёт · ДЗ по дисциплине «Нейросети», Центральный университет</span><span>Фото обрабатываются на твоём устройстве и никуда не загружаются</span></div>
+</footer>
+
+<script>
+{
+const PAL={
+  bordo:{name:'Бордо',c:['#9a1f24','#1d2350','#5e1119','#eedfbd','#d8982f','#2e5a4c','#170f14','#c25848']},
+  night:{name:'Ночь',c:['#1e2a5e','#0f1533','#7c1c25','#ebdcc0','#d6a03a','#b4474a','#0a0c18','#4f6fae']},
+  emer:{name:'Изумруд',c:['#1f5044','#10211c','#7f2023','#ece0c3','#d29c3c','#a8463b','#0c1411','#6f925d']},
+  sand:{name:'Песок',c:['#d7c29b','#3b2b25','#8b3b2d','#f5ecd8','#b4792d','#3f5c6d','#22180f','#a9684b']}
+};
+const F=0,D=1,B=2,L=3,A=4,A2=5,O=6,M=7;
+const SCHEMES=[
+  {bg:B,m1:A,m2:L,m3:D,gd:D,gz:A},
+  {bg:D,m1:A,m2:F,m3:L,gd:B,gz:A},
+  {bg:F,m1:L,m2:D,m3:A,gd:D,gz:L},
+  {bg:B,m1:A2,m2:A,m3:L,gd:D,gz:A}
+];
+const OPTS={
+  fmt:[['v','Вертикальный'],['h','Горизонтальный'],['s','Квадрат']],
+  win:[['arch','Арка'],['med','Медальон'],['rect','Рамка'],['full','Во весь ковёр']],
+  mot:[['curl','Завитки'],['ros','Розетки'],['palm','Пальметты'],['geo','Геометрия']],
+  bw:[['n','Узкая'],['w','Широкая']],
+  parts:[['off','Только узор'],['on','С частями фото']],
+  msh:[['circle','Круг'],['romb','Ромб'],['oct','Восьмиугольник'],['star','Звезда'],['arch','Арка'],['drop','Капля']]
+};
+const SLOTS=['Поле','Тёмный','Кайма','Светлый','Акцент','Акцент 2','Контур','Полутон'];
+const YARN=['#6e1018','#9a1f24','#c0392b','#c25848','#e07a5f','#b0607a','#6b3a5e','#0f1533','#1d2350','#1e2a5e','#3a5a9a','#6f8fc0','#10211c','#1f5044','#2e5a4c','#6f925d','#9bb07a','#b4792d','#d8982f','#e3b448','#f1cf7a','#f5ecd8','#eedfbd','#d7c29b','#a9684b','#8a6a4a','#3b2b25','#170f14'];
+const DEF={fmt:'v',win:'arch',pal:'bordo',cols:PAL.bordo.c.slice(),dens:120,dith:55,bw:'n',mot:'curl',fr:true,txt:'',seed:0,parts:'off',msh:'circle',light:55};
+let S=Object.assign({},DEF);
+try{const s=JSON.parse(localStorage.getItem('kover2')||'null');if(s)Object.assign(S,s)}catch(e){}
+if(!OPTS.mot.some(o=>o[0]===S.mot))S.mot='curl';
+if(!Array.isArray(S.cols)||S.cols.length!==8)S.cols=PAL.bordo.c.slice();
+
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const RGB={};for(const k in PAL)RGB[k]=PAL[k].c.map(hex);
+function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- motifs: u along (|u|<=half), v across (-1..1) ---------- */
+function motif(t,u,v,half){
+  const au=Math.abs(u),av=Math.abs(v);
+  if(t==='ros'){
+    const r=Math.hypot(u,v),a=Math.atan2(v,u),R=0.64+0.2*Math.cos(8*a);
+    if(r<0.17)return 'm3';if(r<0.36)return 'm2';if(r<R-0.15)return 'm1';if(r<R)return 'ol';
+    const e=Math.abs(au-half)+av;if(e<0.3)return 'm2';if(e<0.44)return 'ol';
+    return null;
+  }
+  if(t==='star'){
+    const q=Math.max(au,av),d=au+av;
+    if(d<0.16)return 'm3';if(q<0.3||d<0.44)return 'm2';if(q<0.58||d<0.84)return 'm1';if(q<0.7||d<1.0)return 'ol';
+    const e=Math.abs(au-half);if((e<0.12&&av<0.55)||(av<0.12&&e<0.55))return 'm2';
+    return null;
+  }
+  const d=au+av;
+  if(d<0.16)return 'm3';if(d<0.36)return 'm2';if(d<0.58)return 'm1';if(d<0.7)return 'ol';
+  if(d<0.86&&((Math.round(u*6)+Math.round(v*6))&1))return 'm2';
+  const e=Math.abs(au-half)+av;if(e<0.36)return 'm1';if(e<0.48)return 'ol';
+  return null;
+}
+
+/* ---------- curvy ornaments: drawn as vector paths, then woven into knots ---------- */
+const RC=new Map();
+function raster(key,wk,hk,draw){
+  if(RC.has(key))return RC.get(key);
+  const SS=4,c=document.createElement('canvas');c.width=wk*SS;c.height=hk*SS;
+  const x=c.getContext('2d',{willReadFrequently:true}),res=new Array(wk*hk).fill(null),cw=c.width;
+  const lay=(role,fn)=>{
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(SS,0,0,SS,0,0);
+    x.fillStyle=x.strokeStyle='#fff';x.lineCap='round';x.lineJoin='round';
+    fn(x);
+    const d=x.getImageData(0,0,c.width,c.height).data,lim=SS*SS*255*0.42;
+    for(let ky=0;ky<hk;ky++)for(let kx=0;kx<wk;kx++){
+      let s=0;for(let j=0;j<SS;j++){let o=((ky*SS+j)*cw+kx*SS)*4+3;for(let i=0;i<SS;i++){s+=d[o];o+=4}}
+      if(s>lim)res[ky*wk+kx]=role;
+    }
+  };
+  draw(lay,wk,hk);
+  if(RC.size>80)RC.clear();RC.set(key,res);return res;
+}
+function spiral(x,cx,cy,r0,a0,turns,dir,lw){
+  x.lineWidth=lw;x.beginPath();const N=Math.round(48*turns);
+  for(let i=0;i<=N;i++){const t=i/N,a=a0+dir*t*turns*2*Math.PI,r=r0*(1-0.7*t),px=cx+r*Math.cos(a),py=cy+r*Math.sin(a);i?x.lineTo(px,py):x.moveTo(px,py)}
+  x.stroke();
+}
+function leaf(x,px,py,len,wid,ang,ol){
+  x.save();x.translate(px,py);x.rotate(ang);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(len*0.5,-wid,len,0);x.quadraticCurveTo(len*0.5,wid,0,0);x.restore();
+  x.fill();if(ol){x.lineWidth=ol;x.stroke()}
+}
+function flower(x,cx,cy,R,n,pw,g){
+  for(let i=0;i<n;i++){const a=i/n*2*Math.PI;x.beginPath();x.ellipse(cx+Math.cos(a)*R*0.52,cy+Math.sin(a)*R*0.52,R*0.5+g,pw+g,a,0,7);x.fill()}
+}
+function disc(x,cx,cy,r){x.beginPath();x.arc(cx,cy,r,0,7);x.fill()}
+function palm(x,px,py,dir,s,g){
+  for(let i=-2;i<=2;i++){
+    const a=Math.PI/2*dir+i*0.42,len=s*(i===0?0.62:Math.abs(i)===1?0.52:0.4);
+    x.save();x.translate(px,py);x.rotate(a);x.beginPath();x.ellipse(len*0.5,0,len*0.5+g,s*0.1+g,0,0,7);x.restore();x.fill();
+  }
+}
+const BORDER={
+  curl(lay,W,H){
+    const A=H*0.15,mid=H/2,lw=Math.max(1,H*0.07),r0=H*0.27,ys=t=>mid+A*Math.sin(2*Math.PI*t/W);
+    const c1=[W*0.24,ys(W*0.24)-r0],c2=[W*0.74,ys(W*0.74)+r0];
+    const lv=[[W*0.42,ys(W*0.42),-2.3],[W*0.92,ys(W*0.92),2.3]],ll=H*0.3,lwid=H*0.11;
+    lay('ol',x=>{for(const l of lv)leaf(x,l[0],l[1],ll,lwid,l[2],1.8);disc(x,c1[0],c1[1],H*0.07+0.9);disc(x,c2[0],c2[1],H*0.07+0.9)});
+    lay('m1',x=>{
+      x.lineWidth=lw;x.beginPath();for(let i=0;i<=48;i++){const t=i/48*W;i?x.lineTo(t,ys(t)):x.moveTo(t,ys(t))}x.stroke();
+      spiral(x,c1[0],c1[1],r0,Math.PI/2,1.45,-1,lw);spiral(x,c2[0],c2[1],r0,-Math.PI/2,1.45,-1,lw);
+    });
+    lay('m2',x=>{for(const l of lv)leaf(x,l[0],l[1],ll,lwid,l[2])});
+    lay('m3',x=>{disc(x,c1[0],c1[1],H*0.07);disc(x,c2[0],c2[1],H*0.07)});
+  },
+  ros(lay,W,H){
+    const cx=W/2,cy=H/2,R=H*0.4,pw=H*0.1,lw=Math.max(1,H*0.08);
+    const vines=x=>{
+      x.lineWidth=lw;
+      for(const s of[-1,1]){const e=s<0?0:W;x.beginPath();x.moveTo(cx+s*R*0.9,cy);x.quadraticCurveTo(cx+s*(W/2)*0.5,H*0.95,e,H*0.74);x.stroke()}
+      for(const e of[0,W]){x.beginPath();x.moveTo(e,H*0.74);x.lineTo(e,H*0.42);x.stroke();
+        spiral(x,e+H*0.13,H*0.36,H*0.13,Math.PI,1.1,1,lw);spiral(x,e-H*0.13,H*0.36,H*0.13,0,1.1,-1,lw)}
+    };
+    const lv=[[cx-W*0.22,H*0.82,-2.4],[cx+W*0.22,H*0.82,-0.74]];
+    lay('ol',x=>{flower(x,cx,cy,R,8,pw,0.9);for(const l of lv)leaf(x,l[0],l[1],H*0.26,H*0.1,l[2],1.8)});
+    lay('m2',vines);
+    lay('m1',x=>{flower(x,cx,cy,R,8,pw,0);for(const l of lv)leaf(x,l[0],l[1],H*0.26,H*0.1,l[2])});
+    lay('ol',x=>disc(x,cx,cy,H*0.17));
+    lay('m2',x=>disc(x,cx,cy,H*0.13));
+    lay('m3',x=>disc(x,cx,cy,H*0.06));
+  },
+  palm(lay,W,H){
+    const lw=Math.max(1,H*0.08),cx=W/2;
+    const vines=x=>{x.lineWidth=lw;
+      for(const s of[-1,1]){const e=s<0?0:W;x.beginPath();x.moveTo(cx+s*H*0.06,H*0.2);x.bezierCurveTo(cx+s*W*0.22,H*0.15,e-s*W*0.28,H*0.9,e-s*H*0.04,H*0.84);x.stroke();
+        spiral(x,cx+s*W*0.2,H*0.62,H*0.12,s<0?0:Math.PI,1.1,s<0?-1:1,lw)}
+    };
+    lay('ol',x=>{palm(x,cx,H*0.16,1,H*0.95,0.9);palm(x,0,H*0.84,-1,H*0.8,0.9);palm(x,W,H*0.84,-1,H*0.8,0.9)});
+    lay('m2',vines);
+    lay('m1',x=>{palm(x,cx,H*0.16,1,H*0.95,0);palm(x,0,H*0.84,-1,H*0.8,0);palm(x,W,H*0.84,-1,H*0.8,0)});
+    lay('m2',x=>{palm(x,cx,H*0.16,1,H*0.52,0);palm(x,0,H*0.84,-1,H*0.44,0);palm(x,W,H*0.84,-1,H*0.44,0)});
+    lay('m3',x=>{disc(x,cx,H*0.15,H*0.1);disc(x,0,H*0.85,H*0.09);disc(x,W,H*0.85,H*0.09)});
+  }
+};
+function cornerTile(Bw){
+  return raster('c'+Bw,Bw,Bw,(lay,W,H)=>{
+    const c=W/2,R=W*0.44,pw=W*0.11;
+    lay('ol',x=>{flower(x,c,c,R,8,pw,0.9)});
+    lay('m1',x=>flower(x,c,c,R,8,pw,0));
+    lay('ol',x=>disc(x,c,c,W*0.19));
+    lay('m2',x=>disc(x,c,c,W*0.15));
+    lay('m3',x=>disc(x,c,c,W*0.07));
+  });
+}
+function fieldTile(p,alt){
+  return raster('f'+p+alt,p,p,(lay,W)=>{
+    const h=W/2,lw=Math.max(1,W*0.07),st=alt?A:M,pe=alt?L:A,ce=alt?A:L;
+    lay(st,x=>{x.lineWidth=lw;
+      for(const sx of[-1,1])for(const sy of[-1,1]){const mx=h+sx*h/2,my=h+sy*h/2;x.beginPath();x.moveTo(h,h);x.quadraticCurveTo(mx-sy*W*0.14,my+sx*W*0.14,h+sx*h,h+sy*h);x.stroke()}});
+    lay(pe,x=>{flower(x,h,h,W*0.3,6,W*0.07,0);for(const cx of[0,W])for(const cy of[0,W])flower(x,cx,cy,W*0.24,4,W*0.07,0)});
+    lay(ce,x=>{disc(x,h,h,W*0.07);for(const cx of[0,W])for(const cy of[0,W])disc(x,cx,cy,W*0.06)});
+  });
+}
+
+/* ---------- source image ---------- */
+function demo(){
+  const c=document.createElement('canvas');c.width=600;c.height=900;const x=c.getContext('2d');
+  let g=x.createLinearGradient(0,0,0,900);g.addColorStop(0,'#0b1238');g.addColorStop(1,'#2b3c8c');x.fillStyle=g;x.fillRect(0,0,600,900);
+  const r=rng(7);for(let i=0;i<80;i++){x.fillStyle=r()<.7?'#fff3d0':'#f0b040';x.beginPath();x.arc(r()*600,r()*720,1.5+r()*3.5,0,7);x.fill()}
+  x.save();x.translate(170,310);x.strokeStyle='#f08a2a';x.lineWidth=7;x.lineCap='round';
+  for(let i=0;i<12;i++){x.rotate(Math.PI/6);x.beginPath();x.moveTo(75,0);x.lineTo(i%2?120:160,0);x.stroke()}
+  x.fillStyle='#e0552a';x.beginPath();x.arc(0,0,64,0,7);x.fill();x.fillStyle='#f6b04a';x.beginPath();x.arc(-14,-14,30,0,7);x.fill();x.restore();
+  x.fillStyle='#f3c54a';x.beginPath();x.arc(455,185,58,0,7);x.fill();x.fillStyle='#101a4c';x.beginPath();x.arc(482,163,52,0,7);x.fill();
+  g=x.createLinearGradient(0,700,0,900);g.addColorStop(0,'#f09a3a');g.addColorStop(1,'#b8401f');x.fillStyle=g;x.beginPath();x.arc(300,1330,560,0,7);x.fill();
+  x.strokeStyle='rgba(255,240,210,.8)';x.lineWidth=5;x.beginPath();x.ellipse(300,800,330,70,-0.18,Math.PI*1.05,Math.PI*1.95);x.stroke();
+  x.save();x.translate(390,560);x.rotate(0.62);
+  x.fillStyle='#ffb03a';x.beginPath();x.moveTo(-18,80);x.lineTo(0,175);x.lineTo(18,80);x.fill();
+  x.fillStyle='#c8262a';x.beginPath();x.moveTo(-26,40);x.lineTo(-52,95);x.lineTo(-26,80);x.fill();x.beginPath();x.moveTo(26,40);x.lineTo(52,95);x.lineTo(26,80);x.fill();
+  x.fillStyle='#f4efe4';x.beginPath();x.moveTo(-26,85);x.lineTo(-26,-60);x.quadraticCurveTo(0,-140,26,-60);x.lineTo(26,85);x.fill();
+  x.fillStyle='#c8262a';x.beginPath();x.moveTo(-22,-70);x.quadraticCurveTo(0,-140,22,-70);x.fill();
+  x.fillStyle='#2b3c8c';x.beginPath();x.arc(0,-20,12,0,7);x.fill();x.restore();
+  return c;
+}
+let SRC=demo(),isDemo=true;
+function setSource(img){
+  const k=Math.min(1,1200/Math.max(img.width,img.height));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*k));c.height=Math.max(1,Math.round(img.height*k));
+  const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(img,0,0,c.width,c.height);
+  SRC=c;isDemo=false;
+}
+
+/* ---------- weave the knot grid ---------- */
+function sampleImage(bw,bh,cr){
+  cr=cr||{x:0,y:0,w:1,h:1};
+  const c=document.createElement('canvas');c.width=bw;c.height=bh;const x=c.getContext('2d');
+  x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
+  const iw=SRC.width*cr.w,ih=SRC.height*cr.h,ba=bw/bh;let sx=0,sy=0,sw=iw,sh=ih;
+  if(iw/ih>ba){sw=ih*ba;sx=(iw-sw)/2}else{sh=iw/ba;sy=(ih-sh)/2}
+  x.drawImage(SRC,SRC.width*cr.x+sx,SRC.height*cr.y+sy,sw,sh,0,0,bw,bh);
+  const d=x.getImageData(0,0,bw,bh).data,n=bw*bh,f=new Float32Array(n*3),lum=new Float32Array(n);
+  for(let i=0;i<n;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];lum[i]=0.299*r+0.587*g+0.114*b;f[i*3]=r;f[i*3+1]=g;f[i*3+2]=b}
+  const s=Array.from(lum).sort((a,b)=>a-b),lo=s[Math.floor(n*0.02)],hi=s[Math.floor(n*0.98)],k=255/Math.max(24,hi-lo);
+  for(let i=0;i<n;i++){const l=lum[i];for(let j=0;j<3;j++){let v=f[i*3+j];v=l+(v-l)*1.25;f[i*3+j]=(v-lo)*k}}
+  return f;
+}
+function nearest(P,r,g,b){
+  let best=0,bd=1e12;
+  for(let i=0;i<P.length;i++){const p=P[i],rm=(r+p[0])/2,dr=r-p[0],dg=g-p[1],db=b-p[2];
+    const dd=(2+rm/256)*dr*dr+4*dg*dg+(2+(255-rm)/256)*db*db;if(dd<bd){bd=dd;best=i}}
+  return best;
+}
+function quantize(f,ww,wh,P,ks){
+  const q=new Uint8Array(ww*wh);
+  for(let y=0;y<wh;y++)for(let x=0;x<ww;x++){
+    const i=y*ww+x,r0=f[i*3],g0=f[i*3+1],b0=f[i*3+2];
+    const ci=nearest(P,Math.max(0,Math.min(255,r0)),Math.max(0,Math.min(255,g0)),Math.max(0,Math.min(255,b0))),pc=P[ci];
+    q[i]=ci;
+    if(ks>0){
+      const er=(r0-pc[0])*ks,eg=(g0-pc[1])*ks,eb=(b0-pc[2])*ks;
+      const push=(xx,yy,w)=>{if(xx<0||xx>=ww||yy>=wh)return;const j=(yy*ww+xx)*3;f[j]+=er*w;f[j+1]+=eg*w;f[j+2]+=eb*w};
+      push(x+1,y,7/16);push(x-1,y+1,3/16);push(x,y+1,5/16);push(x+1,y+1,1/16);
+    }
+  }
+  return q;
+}
+function textMask(str,w,h){
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  let fs=h+2;x.textBaseline='middle';x.textAlign='center';
+  do{x.font='700 '+fs+'px "Golos Text",system-ui,sans-serif';if(x.measureText(str).width<=w-2)break;fs--}while(fs>6);
+  x.fillStyle='#fff';x.fillText(str,w/2,h/2+0.5);
+  const d=x.getImageData(0,0,w,h).data,m=new Uint8Array(w*h);
+  for(let i=0;i<w*h;i++)m[i]=d[i*4+3]>115?1:0;
+  return m;
+}
+function inShape(t,u,v,k){
+  u/=k;v/=k;const au=Math.abs(u),av=Math.abs(v);
+  if(t==='romb')return au/1.1+av<=1;
+  if(t==='oct')return Math.max(au,av,(au+av)*0.7071)<=0.9;
+  if(t==='star')return Math.max(au,av)<=0.68||au+av<=1;
+  if(t==='arch')return v>=-0.2?(au<=0.7&&v<=0.95):(Math.hypot(u-0.25,v+0.2)<=0.95&&Math.hypot(u+0.25,v+0.2)<=0.95);
+  if(t==='drop'){const dy=v-0.18,r=Math.hypot(u,dy),c=Math.max(0,Math.cos(Math.atan2(dy,u)+0.9));return r<=0.66*(1+0.8*c**5)}
+  return au*au+av*av<=1;
+}
+function build(){
+  const sc=SCHEMES[S.seed%SCHEMES.length],P=S.cols.map(hex);
+  const short=S.dens,W=S.fmt==='h'?Math.round(short*1.5):short,H=S.fmt==='v'?Math.round(short*1.5):short;
+  const g=new Uint8Array(W*H).fill(F);
+  const P1=S.parts==='on',med={},CURVY=S.mot!=='geo';
+  const Bw=Math.max(P1?9:6,Math.round(short*(S.bw==='w'?(P1?0.21:0.18):(P1?0.15:0.13)))),gd=short>=90?2:1;
+  const layers=[['o',1],['d',gd],['o',1],['m',Bw],['o',1],['z',gd],['o',1]];
+  let FR=0;const starts=[];for(const l of layers){starts.push(FR);FR+=l[1]}
+  const ms=starts[3];
+  const role=k=>k==='ol'?O:sc[k];
+  const TF=P1?1.45:{curl:2.3,ros:1.5,palm:1.6,geo:1.4}[S.mot],tileInfo=len=>{let n=Math.max(1,Math.round(len/(Bw*TF)));if(P1&&n%2===0)n=Math.max(1,n-1);
+    const tl=len/n,TW=Math.max(3,Math.round(tl));return{n,tl,TW,r:CURVY?raster(S.mot+'|'+TW+'|'+Bw,TW,Bw,BORDER[S.mot]):null}};
+  const TT=tileInfo(W-2*ms-2*Bw),TS=tileInfo(H-2*ms-2*Bw),CT=CURVY?cornerTile(Bw):null;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const dx=Math.min(x,W-1-x),dy=Math.min(y,H-1-y),d=Math.min(dx,dy);
+    if(d>=FR)continue;
+    let li=0;while(li<6&&d>=starts[li+1])li++;
+    const t=layers[li][0],across=d-starts[li],horiz=dy<=dx,along=horiz?x:y;
+    let c=O;
+    if(t==='d')c=((along+across)%3===0)?L:sc.gd;
+    else if(t==='z')c=(gd===1?(along%2===0):((along%4<2)===(across===0)))?D:sc.gz;
+    else if(t==='m'){
+      const cx=x-ms,cy=y-ms,iw=W-2*ms,ih=H-2*ms,ex=Math.min(cx,iw-1-cx),ey=Math.min(cy,ih-1-cy);
+      let u,v,half,id=null,k=null;
+      if(ex<Bw&&ey<Bw){u=(ex+0.5)/Bw*2-1;v=(ey+0.5)/Bw*2-1;half=1;if(P1)id='c'+(cx<iw/2?0:1)+(cy<ih/2?0:1);
+        else k=CURVY?CT[ey*Bw+ex]:motif('star',u,v,1)}
+      else{
+        const top=ey<Bw&&ey<=ex,T=top?TT:TS,al=(top?cx:cy)-Bw,ac=top?ey:ex;
+        const tl=T.tl,ti=Math.floor((al+0.5)/tl),fr=((al+0.5)%tl)/tl;half=tl/Bw;
+        u=(fr*2-1)*half;v=(ac+0.5)/Bw*2-1;
+        if(P1&&ti%2===1)id=(top?(cy<ih/2?'t':'b'):(cx<iw/2?'l':'r'))+ti;
+        else k=CURVY?T.r[ac*T.TW+Math.min(T.TW-1,Math.floor(fr*T.TW))]:motif('star',u,v,half);
+      }
+      if(id){
+        if(inShape(S.msh,u,v,0.8)){(med[id]||(med[id]=[])).push(y*W+x);c=sc.bg}else c=inShape(S.msh,u,v,0.9)?O:inShape(S.msh,u,v,1)?sc.m1:sc.bg;
+      }else c=k?role(k):sc.bg;
+    }
+    g[y*W+x]=c;
+  }
+  // photo pieces in border medallions: the picture is cut into equal parts, laid clockwise from the top-left corner
+  const ks=S.dith/100*0.85,meds=Object.keys(med).map(id=>{
+    const a=med[id];let x0=1e9,y0=1e9,x1=-1,y1=-1,sx=0,sy=0;
+    for(const i of a){const x=i%W,y=(i-x)/W;x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y);sx+=x;sy+=y}
+    const ang=Math.atan2((sy/a.length-H/2)/H,(sx/a.length-W/2)/W);
+    return{a,x0,y0,w:x1-x0+1,h:y1-y0+1,key:(ang+Math.PI*2.75)%(Math.PI*2)};
+  }).sort((p,q)=>p.key-q.key);
+  if(meds.length){
+    const M=meds.length,cols=Math.max(1,Math.round(Math.sqrt(M*SRC.width/SRC.height))),rows=Math.ceil(M/cols);
+    meds.forEach((m,k)=>{
+      const cr={x:(k%cols)/cols,y:Math.floor(k/cols)/rows,w:1/cols,h:1/rows};
+      const q=quantize(sampleImage(m.w,m.h,cr),m.w,m.h,P,ks*0.6);
+      for(const i of m.a){const x=i%W,y=(i-x)/W;g[i]=q[(y-m.y0)*m.w+x-m.x0]}
+    });
+  }
+  // field ornament
+  const fx0=FR,fy0=FR,fw=W-2*FR,fh=H-2*FR;
+  const p=Math.max(10,Math.round(short*0.13)),ft=fieldTile(p,S.seed%2),ofx=Math.floor((fw%p)/2),ofy=Math.floor((fh%p)/2);
+  for(let y=0;y<fh;y++)for(let x=0;x<fw;x++){
+    const v=ft[(((y-ofy)%p+p)%p)*p+(((x-ofx)%p+p)%p)];
+    g[(y+fy0)*W+x+fx0]=v==null?F:v;
+  }
+  // inscription band
+  let ty=fy0;
+  const txt=S.txt.trim().toUpperCase();
+  if(txt&&fw>16){
+    const T=short>=80?9:7,m=Math.max(2,Math.round(short*0.04)),bx0=fx0+m,bw=fw-2*m,by0=fy0+m;
+    const tm=textMask(txt,bw-2,T);
+    for(let y=0;y<T+2;y++)for(let x=0;x<bw;x++){
+      const edge=y===0||y===T+1||x===0||x===bw-1;
+      g[(by0+y)*W+bx0+x]=edge?O:(tm[(y-1)*(bw-2)+x-1]?L:D);
+    }
+    ty=by0+T+2;
+  }
+  // window
+  const full=S.win==='full',m=full?0:Math.max(3,Math.round(short*0.06));
+  const wx0=fx0+m,wx1=fx0+fw-m,wy0=Math.max(ty+(full?(txt?1:0):m),fy0+m),wy1=fy0+fh-m;
+  const ww=wx1-wx0,wh=wy1-wy0;
+  if(ww<4||wh<4)return{W,H,g,P};
+  const inside=new Uint8Array(W*H);
+  const cxm=(wx0+wx1)/2,cym=(wy0+wy1)/2;
+  let r=0,ys=0,k=1;
+  if(S.win==='arch'){r=0.65*ww;const dx=r-ww/2,h=Math.sqrt(r*r-dx*dx);k=Math.min(1,0.55*wh/h);ys=wy0+h*k}
+  for(let y=wy0;y<wy1;y++)for(let x=wx0;x<wx1;x++){
+    const px=x+0.5,py=y+0.5;let ok=true;
+    if(S.win==='med'){const a=(px-cxm)/(ww/2),b=(py-cym)/(wh/2);ok=a*a+b*b<=1}
+    else if(S.win==='arch'&&py<ys){const qy=ys-(ys-py)/k;ok=Math.hypot(px-(wx0+r),qy-ys)<=r&&Math.hypot(px-(wx1-r),qy-ys)<=r}
+    if(ok)inside[y*W+x]=1;
+  }
+  if(!full){
+    let cur=inside;const ringC=[O,A,O];
+    for(let ri=0;ri<3;ri++){
+      const nx=new Uint8Array(cur);
+      for(let y=fy0;y<fy0+fh;y++)for(let x=fx0;x<fx0+fw;x++){
+        const i=y*W+x;if(cur[i]||y<ty)continue;
+        if(cur[i-1]||cur[i+1]||cur[i-W]||cur[i+W]||cur[i-W-1]||cur[i-W+1]||cur[i+W-1]||cur[i+W+1]){nx[i]=1;g[i]=ringC[ri]}
+      }
+      cur=nx;
+    }
+  }
+  // the photo
+  const q=quantize(sampleImage(ww,wh),ww,wh,P,ks);
+  for(let y=0;y<wh;y++)for(let x=0;x<ww;x++){const gi=(y+wy0)*W+x+wx0;if(inside[gi])g[gi]=q[y*ww+x]}
+  return{W,H,g,P};
+}
+
+/* ---------- paint knots: pile, fibres, fuzzy edges, dye bands, selvedge, kilim end and fringe ---------- */
+const shadeCache={};
+function shade(s){
+  if(shadeCache[s])return shadeCache[s];
+  const a=new Float32Array(s*s);
+  for(let j=0;j<s;j++)for(let i=0;i<s;i++){
+    if(s<4){a[j*s+i]=1;continue}
+    const u=(i+0.5)/s,v=(j+0.5)/s,left=u<0.5,lu=(u-(left?0.25:0.75))/0.27,lv=(v-0.5)/0.52,t=left?0.5:-0.5;
+    const ru=lu*Math.cos(t)-lv*Math.sin(t),rv=lu*Math.sin(t)+lv*Math.cos(t),d=ru*ru+rv*rv*0.45;
+    a[j*s+i]=1.17-0.42*Math.min(d,1.35)+(left?0.035:-0.025)-0.06*v;
+  }
+  return shadeCache[s]=a;
+}
+let NZ=null;
+function noise(){
+  if(NZ)return NZ;
+  const T=128,R=rng(99),w=new Float32Array(T*T);for(let i=0;i<T*T;i++)w[i]=R();
+  const fa=new Float32Array(T*T),fb=new Float32Array(T*T);
+  for(let y=0;y<T;y++)for(let x=0;x<T;x++){let a=0,b=0;
+    for(let i=0;i<6;i++){const yy=((y-i)%T+T)%T;a+=w[yy*T+(x+i)%T];b+=w[yy*T+((x-i)%T+T)%T]}
+    fa[y*T+x]=a/6;fb[y*T+x]=b/6}
+  const sm=(cell,seed)=>{const n=T/cell,R2=rng(seed),gv=new Float32Array(n*n),o=new Float32Array(T*T);for(let i=0;i<n*n;i++)gv[i]=R2()*2-1;
+    for(let y=0;y<T;y++)for(let x=0;x<T;x++){const gx=x/cell,gy=y/cell,x0=Math.floor(gx),y0=Math.floor(gy),fx=gx-x0,fy=gy-y0,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);
+      const a=gv[(y0%n)*n+x0%n],b=gv[(y0%n)*n+(x0+1)%n],c=gv[((y0+1)%n)*n+x0%n],d=gv[((y0+1)%n)*n+(x0+1)%n];o[y*T+x]=a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}
+    return o};
+  return NZ={T,fa,fb,dx:sm(8,3),dy:sm(8,4)};
+}
+function paint(md,s,cv,plain){
+  const{W,H,g,P}=md,vert=S.fmt!=='h',IW=W*s,IH=H*s;
+  const fr=S.fr&&!plain?Math.round(s*5):0,kb=fr?Math.round(s*1.4):0,ox=vert?0:fr+kb,oy=vert?fr+kb:0;
+  cv.width=IW+2*ox;cv.height=IH+2*oy;
+  const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);
+  const N=noise(),{fa,fb,dx,dy}=N,img=x.createImageData(IW,IH),dt=img.data,sh=shade(s),R=rng(11+S.seed);
+  // per-knot dye variation, per-row dye-lot bands (abrash) per colour, soft light and hanging folds
+  const J=new Float32Array(W*H*3);for(let i=0;i<W*H;i++){const b=0.94+R()*0.12;J[i*3]=b*(0.975+R()*0.05);J[i*3+1]=b*(0.975+R()*0.05);J[i*3+2]=b*(0.975+R()*0.05)}
+  const AB=new Float32Array(H*8);for(let y=0;y<H;y++)for(let c=0;c<8;c++)AB[y*8+c]=plain?1:1+0.03*Math.sin(y*0.13+c*1.7+S.seed)+0.025*Math.sin(y*0.041+c*3.1);
+  const LX=new Float32Array(IW),LY=new Float32Array(IH);
+  const lk=plain?0:S.light/100;
+  for(let i=0;i<IW;i++){const t=i/IW,fold=0.075*Math.sin(t*Math.PI*2*1.6+1.3)**3+0.035*Math.sin(t*Math.PI*2*4.2+0.4)+0.02*Math.sin(t*Math.PI*2*9.5+2);
+    LX[i]=1+lk*(0.16*(0.5-t)+fold-0.16*(2*t-1)**4)}
+  for(let i=0;i<IH;i++){const t=i/IH;LY[i]=1+lk*(0.12*(0.5-t)-0.12*(2*t-1)**4+(t<0.06?-0.1*(1-t/0.06)**2:0))}
+  const amp=plain||s<3?0:s*0.3,k1=Math.min(1,9/s),k2=4/s,half=s/2;
+  let o=0;
+  for(let py=0;py<IH;py++){
+    const r2=(Math.floor(py*k2)&127)<<7,r1=(Math.floor(py*k1)&127)<<7,ly=LY[py];
+    for(let px=0;px<IW;px++){
+      const ti=r2|(Math.floor(px*k2)&127);
+      let X=px+dx[ti]*amp,Y=py+dy[ti]*amp;
+      if(X<0)X=0;else if(X>IW-1)X=IW-1;if(Y<0)Y=0;else if(Y>IH-1)Y=IH-1;
+      const kx=(X/s)|0,ky=(Y/s)|0,ki=ky*W+kx,u=(X-kx*s)|0,v=(Y-ky*s)|0,ci=g[ki],c=P[ci];
+      const fi=r1|(Math.floor(px*k1)&127),f=u<half?fa[fi]:fb[fi];
+      const m=sh[v*s+u]*(0.74+0.52*f)*AB[ky*8+ci]*LX[px]*ly;
+      dt[o]=c[0]*J[ki*3]*m;dt[o+1]=c[1]*J[ki*3+1]*m;dt[o+2]=c[2]*J[ki*3+2]*m;dt[o+3]=255;o+=4;
+    }
+  }
+  // overcast selvedge cord along the long sides
+  if(!plain&&s>=3){
+    const sw=Math.max(2,Math.round(s*0.75)),cc=P[O];
+    const cord=(px,py,t,along)=>{const k=(0.62+0.5*Math.sin(t*Math.PI))*(0.85+0.22*Math.sin((along+t*s*0.6)/(s*0.5)*Math.PI*2)),j=(py*IW+px)*4;
+      dt[j]=Math.min(255,cc[0]*k+18*k);dt[j+1]=Math.min(255,cc[1]*k+12*k);dt[j+2]=Math.min(255,cc[2]*k+12*k)};
+    if(vert){for(let py=0;py<IH;py++)for(let i=0;i<sw;i++){const t=(i+0.5)/sw;cord(i,py,t,py);cord(IW-1-i,py,t,py)}}
+    else{for(let px=0;px<IW;px++)for(let i=0;i<sw;i++){const t=(i+0.5)/sw;cord(px,i,t,px);cord(px,IH-1-i,t,px)}}
+  }
+  x.putImageData(img,ox,oy);
+  if(!fr)return;
+  // kilim (flat-woven) band at both ends
+  const bw=vert?IW:kb,bh=vert?kb:IH,band=x.createImageData(bw,bh),bd=band.data,kc=P[B];
+  for(let by=0;by<bh;by++)for(let bx=0;bx<bw;bx++){
+    const al=vert?bx:by,ac=vert?by:bx,fi=((Math.floor(by*k1)&127)<<7)|(Math.floor(bx*k1)&127);
+    const k=(0.8+0.22*Math.sin(ac/(s*0.3)*Math.PI*2))*(0.93+0.07*Math.cos(al/(s*0.5)*Math.PI*2))*(0.85+0.3*fa[fi]),j=(by*bw+bx)*4;
+    bd[j]=kc[0]*k;bd[j+1]=kc[1]*k;bd[j+2]=kc[2]*k;bd[j+3]=255;
+  }
+  if(vert){x.putImageData(band,ox,oy-kb);x.putImageData(band,ox,oy+IH)}else{x.putImageData(band,ox-kb,oy);x.putImageData(band,ox+IW,oy)}
+  // fringe: warp threads gathered into knotted bundles
+  const R2=rng(5),len0=vert?IW:IH,nb=Math.max(2,Math.round(len0/(s*2))),step=len0/nb,lw=Math.max(1,s*0.24);
+  x.lineCap='round';
+  for(const side of[0,1]){
+    const dir=side?1:-1,e0=vert?(side?oy+IH+kb:oy-kb):(side?ox+IW+kb:ox-kb);
+    const P2=(al,ac)=>vert?[al,e0+dir*ac]:[e0+dir*ac,al];
+    for(let b=0;b<nb;b++){
+      const c0=(vert?ox:oy)+step*(b+0.5),kd=s*(1+R2()*0.3),kp=P2(c0,kd);
+      for(let t=0;t<4;t++){
+        const st=c0+(t-1.5)*step*0.22,len=fr*(0.7+R2()*0.3),sway=(R2()-0.5)*s*1.4,end=P2(c0+(t-1.5)*s*0.35+sway,len),mid=P2(c0+(t-1.5)*s*0.15+sway*0.4,(kd+len)/2),a=P2(st,0);
+        const k=0.78+R2()*0.28;
+        for(const pass of[0,1]){
+          x.strokeStyle=pass?`rgb(${236*k|0},${226*k|0},${202*k|0})`:'rgba(40,20,10,.28)';x.lineWidth=pass?lw:lw+1;
+          const sh2=pass?0:1;x.beginPath();x.moveTo(a[0]+sh2,a[1]+sh2);x.lineTo(kp[0]+sh2,kp[1]+sh2);x.quadraticCurveTo(mid[0]+sh2,mid[1]+sh2,end[0]+sh2,end[1]+sh2);x.stroke();
+        }
+      }
+      x.fillStyle='rgb(214,201,172)';x.beginPath();x.ellipse(kp[0],kp[1],vert?s*0.5:s*0.4,vert?s*0.4:s*0.5,0,0,7);x.fill();
+      x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.ellipse(kp[0]-s*0.12,kp[1]-s*0.12,s*0.18,s*0.13,0,0,7);x.fill();
+    }
+  }
+}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id),out=$('out'),note=$('note');
+const seg=(id,name,list)=>{$(id).innerHTML=list.map(([v,t])=>`<label><input type="radio" name="${name}" value="${v}"><span>${t}</span></label>`).join('')};
+seg('fmt','fmt',OPTS.fmt);seg('win','win',OPTS.win);seg('mot','mot',OPTS.mot);seg('bw','bw',OPTS.bw);seg('parts','parts',OPTS.parts);seg('msh','msh',OPTS.msh);
+$('pal').innerHTML=Object.entries(PAL).map(([k,p])=>`<label><input type="radio" name="pal" value="${k}"><span><b class="dots">${[0,1,3,4,5].map(i=>`<i style="background:${p.c[i]}"></i>`).join('')}</b>${p.name}</span></label>`).join('');
+$('yarns').innerHTML=YARN.map(c=>`<button type="button" data-c="${c}" style="background:${c}" aria-label="Цвет ${c}"></button>`).join('');
+let slot=-1;
+function drawSlots(){
+  $('slots').innerHTML=SLOTS.map((n,i)=>`<button type="button" class="slot${i===slot?' on':''}" data-s="${i}" aria-pressed="${i===slot}"><i style="background:${S.cols[i]}"></i>${n}</button>`).join('');
+  $('picker').hidden=slot<0;
+  if(slot>=0){$('pkName').textContent='Нитка «'+SLOTS[slot]+'»';hsv=rgb2hsv(hex(S.cols[slot]));showPicker(S.cols[slot])}
+}
+/* Illustrator-style picker: saturation/brightness field + hue slider + HEX */
+let hsv=[0,0,0];
+function rgb2hsv([r,g,b]){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let h=0;
+  if(d){if(mx===r)h=((g-b)/d)%6;else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx]}
+function hsv2hex(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return'#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function showPicker(c){
+  const pure=`hsl(${Math.round(hsv[0])},100%,50%)`;
+  $('sv').style.setProperty('--h',pure);$('hue').style.setProperty('--hc',pure);
+  const k=$('svK');k.style.left=hsv[1]*100+'%';k.style.top=(1-hsv[2])*100+'%';k.style.background=c;
+  $('pkCur').style.background=c;$('hue').value=Math.round(hsv[0]);
+  if(document.activeElement!==$('hex'))$('hex').value=c.toUpperCase();
+  for(const b of $('yarns').children)b.classList.toggle('on',b.dataset.c===c);
+}
+function pick(exact){
+  if(slot<0)return;
+  const c=exact||hsv2hex(...hsv);
+  S.cols[slot]=c;S.pal='custom';document.querySelectorAll('input[name=pal]').forEach(r=>r.checked=false);
+  const sw=$('slots').querySelector(`[data-s="${slot}"] i`);if(sw)sw.style.background=c;
+  showPicker(c);render();
+}
+function setCol(c){hsv=rgb2hsv(hex(c));pick(c)}
+function syncForm(){
+  for(const n of['fmt','win','pal','mot','bw','parts','msh']){const el=document.querySelector(`input[name=${n}][value=${S[n]}]`);el?el.checked=true:document.querySelectorAll(`input[name=${n}]`).forEach(r=>r.checked=false)}
+  $('dens').value=S.dens;$('densV').textContent=S.dens;$('dith').value=S.dith;$('light').value=S.light;$('txt').value=S.txt;$('fr').checked=S.fr;
+  drawSlots();
+}
+syncForm();
+const sv=$('sv');
+const svSet=e=>{const r=sv.getBoundingClientRect();hsv[1]=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));hsv[2]=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));pick()};
+sv.addEventListener('pointerdown',e=>{sv.setPointerCapture(e.pointerId);svSet(e);sv.onpointermove=svSet});
+sv.addEventListener('pointerup',()=>{sv.onpointermove=null});sv.addEventListener('pointercancel',()=>{sv.onpointermove=null});
+sv.addEventListener('keydown',e=>{const st={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!st)return;e.preventDefault();
+  hsv[1]=Math.min(1,Math.max(0,hsv[1]+st[0]*0.03));hsv[2]=Math.min(1,Math.max(0,hsv[2]+st[1]*0.03));pick()});
+$('slots').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b)return;const i=+b.dataset.s;slot=slot===i?-1:i;drawSlots()});
+$('yarns').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b&&slot>=0)setCol(b.dataset.c)});
+let timer=0;
+function render(){
+  clearTimeout(timer);
+  timer=setTimeout(()=>{
+    const md=build();
+    const box=$('drop').getBoundingClientRect(),dpr=Math.min(2,window.devicePixelRatio||1);
+    const desk=matchMedia('(min-width:861px)').matches,maxH=desk?box.height-2*parseFloat(getComputedStyle($('drop')).paddingTop):window.innerHeight*0.7,disp=Math.max(220,Math.min(box.width-32,maxH*md.W/md.H));
+    const s=Math.max(2,Math.min(10,Math.ceil(disp*dpr/md.W)));
+    paint(md,s,out);
+    try{localStorage.setItem('kover2',JSON.stringify(S))}catch(e){}
+  },40);
+}
+$('ctrl').addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='hue'){hsv[0]=+t.value;if(hsv[1]<0.08){hsv[1]=0.65;hsv[2]=Math.max(hsv[2],0.55)}pick();return}
+  if(t.id==='hex'){const m=t.value.trim().match(/^#?([0-9a-f]{6})$/i);if(m)setCol('#'+m[1].toLowerCase());return}
+  if(t.type==='radio'){S[t.name]=t.value;if(t.name==='msh'&&S.parts!=='on'){S.parts='on';document.querySelector('input[name=parts][value=on]').checked=true}if(t.name==='pal'){S.cols=PAL[t.value].c.slice();drawSlots()}}
+  else if(t.id==='dens'){S.dens=+t.value;$('densV').textContent=t.value}
+  else if(t.id==='dith')S.dith=+t.value;
+  else if(t.id==='light')S.light=+t.value;
+  else if(t.id==='txt')S.txt=t.value;
+  else if(t.id==='fr')S.fr=t.checked;
+  render();
+});
+$('ctrl').addEventListener('submit',e=>e.preventDefault());
+$('seed').addEventListener('click',()=>{S.seed=(S.seed+1)%8;render()});
+
+function loadFile(file){
+  if(!file||!/^image\//.test(file.type)){note.textContent='Это не картинка — попробуй JPG или PNG.';return}
+  const url=URL.createObjectURL(file),im=new Image();
+  im.onload=()=>{setSource(im);URL.revokeObjectURL(url);note.textContent='Ковёр соткан из твоего фото. Меняй настройки — он перестроится сразу.';render()};
+  im.onerror=()=>{note.textContent='Не получилось открыть файл — попробуй другой формат.';URL.revokeObjectURL(url)};
+  im.src=url;
+}
+$('file').addEventListener('change',e=>{loadFile(e.target.files[0]);e.target.value=''});
+$('fileBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}});
+const drop=$('drop');
+drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');loadFile(e.dataTransfer.files[0])});
+document.addEventListener('paste',e=>{const it=[...(e.clipboardData?.items||[])].find(i=>i.type.startsWith('image/'));if(it)loadFile(it.getAsFile())});
+
+/* download: inside Claude through the downloads capability, elsewhere as a normal link */
+const dlP=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):null;
+$('save').addEventListener('click',async()=>{
+  const btn=$('save');btn.disabled=true;btn.textContent='Ткём…';
+  try{
+    const md=build(),s=Math.max(6,Math.min(24,Math.round(2400/Math.max(md.W,md.H)))),c=document.createElement('canvas');
+    paint(md,s,c);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));
+    const d=new Date(),name=`kovyor-${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}-${d.getHours()}${String(d.getMinutes()).padStart(2,'0')}.png`;
+    if(dlP){
+      const dl=await Promise.race([dlP,new Promise(r=>setTimeout(()=>r(null),4000))]);
+      if(dl){try{await dl.save({filename:name,data:blob});note.textContent='Ковёр сохранён.'}catch(e){note.textContent=e&&e.code==='declined'?'Сохранение отменено.':'Не получилось сохранить здесь — открой сайт в браузере.'}}
+      else note.textContent='В этом окне скачивание недоступно — открой опубликованный сайт.';
+    }else{
+      const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),5000);note.textContent='Ковёр сохранён.';
+    }
+  }finally{btn.disabled=false;btn.textContent='Скачать PNG'}
+});
+
+/* collection — AI: images she generated, {src,w,h,title,model}; CARPETS: carpets woven from her photos, {src,w,h,title,sub} */
+const AI=[
+  {src:'images/ai-1.webp',w:800,h:1200,title:'Ковёр в снегу',model:'ChatGPT'},
+  {src:'images/ai-2.webp',w:800,h:1200,title:'Шуба в метро',model:'ChatGPT'},
+  {src:'images/ai-3.webp',w:800,h:1200,title:'Кокошники в берёзах',model:'ChatGPT'}
+];
+const CARPETS=[
+  {src:'images/primer-1.webp',w:1500,h:954,b:[27,4,1446,946],title:'Горизонтальный',sub:'окошки-ромбы с частями фото'},
+  {src:'images/primer-2.webp',w:954,h:1500,b:[4,27,946,1446],title:'Вертикальный',sub:'завитки и окошки-звёзды'},
+  {src:'images/primer-3.webp',w:935,h:1500,b:[3,49,929,1402],title:'Своя пряжа',sub:'неоновая палитра и надпись'}
+];
+function fillCards(box,list,ai){
+  // a carpet with b=[x,y,w,h] (its solid body inside the picture) is sized by that body, so all bodies line up and the fringe hangs outside
+  const rug=it=>{const[x,y,w,h]=it.b;return`<div class="rug" style="aspect-ratio:${w}/${h}"><img loading="lazy" style="width:${(it.w/w*100).toFixed(3)}%;left:${(-x/w*100).toFixed(3)}%;top:${(-y/h*100).toFixed(3)}%"></div>`};
+  box.innerHTML=list.length?list.map((it,i)=>`<figure class="card" style="flex-grow:${(it.b?it.b[2]/it.b[3]:it.w/it.h).toFixed(3)}">${it.b?rug(it):'<img loading="lazy">'}<figcaption><b></b><span></span></figcaption>${ai?`<button class="btn" type="button" data-w="${i}">Соткать ковёр</button>`:''}</figure>`).join('')
+    :[1,2,3].map(i=>`<figure class="card"><div class="ph">ИИ-изображение ${i}</div></figure>`).join('');
+  list.forEach((it,i)=>{const f=box.children[i],im=f.querySelector('img');im.src=it.src;im.width=it.w;im.height=it.h;im.alt=it.title;
+    f.querySelector('b').textContent=it.title;f.querySelector('span').textContent=ai?'ИИ-изображение · '+it.model:it.sub});
+}
+fillCards($('aiCards'),AI,true);fillCards($('cards'),CARPETS,false);
+$('aiCards').addEventListener('click',e=>{
+  const b=e.target.closest('[data-w]');if(!b)return;
+  const im=new Image();im.onload=()=>{setSource(im);note.textContent='На станке — моё ИИ-изображение из коллекции.';render();$('tool').scrollIntoView()};im.src=AI[+b.dataset.w].src;
+});
+
+/* ornamental strips for the site, woven by the same loom */
+function strip(){
+  const Bw=12,Lt=18,rows=[[O],['d'],[O],...Array(Bw).fill(['m']),[O],['d'],[O]],H=rows.length,P=RGB.bordo,sc=SCHEMES[0],g=new Uint8Array(Lt*H);
+  const r=raster('curl|'+Lt+'|'+Bw,Lt,Bw,BORDER.curl);
+  for(let y=0;y<H;y++)for(let x=0;x<Lt;x++){
+    const t=rows[y][0];let c=O;
+    if(t==='d')c=(x%3===1)?L:D;
+    else if(t==='m'){const k=r[(y-3)*Lt+x];c=k?(k==='ol'?O:sc[k]):sc.bg}
+    g[y*Lt+x]=c;
+  }
+  const c=document.createElement('canvas');paint({W:Lt,H,g,P},5,c,true);
+  const u=c.toDataURL();
+  for(const id of['strip1','strip2','strip3'])$(id).style.backgroundImage=`url(${u})`;
+}
+strip();
+render();
+let lastW=0,lastH=0;const ro=new ResizeObserver(en=>{const r=en[0].contentRect,w=Math.round(r.width),h=matchMedia('(min-width:861px)').matches?Math.round(r.height):0;if(w!==lastW||h!==lastH){lastW=w;lastH=h;render()}});ro.observe($('drop'));
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(S.txt)render()});
+}
+</script>
+</body>
+</html>
